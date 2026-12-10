@@ -61,6 +61,7 @@
 - [FEC relay: UDPspeeder](sections/relay.md)
 - [Builder](sections/builder.md)
 - [Kyua](sections/kyua.md)
+- [Benchmarks and FreeBSD builds](sections/developer-builds.md)
 - [Troubleshoot](sections/troubleshoot.md)
 - [Settings](sections/settings.md)
 - [The Android app](sections/android.md)

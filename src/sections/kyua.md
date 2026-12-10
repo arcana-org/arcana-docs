@@ -11,9 +11,15 @@ to the test's requirements.
 Choose a running jail to use that jail's installed suite. Each named
 profile specifies a Kyuafile and a test selection. The Agent reads profiles
 from `/usr/local/etc/arcana/test-profiles/<jail>/`, or `@host/` for host
-profiles. Select a profile for a single test case to use **Debug one test
-case**. The Agent records bounded output, including text or JUnit reports,
-in the job trace.
+profiles. Enter a **Test selection** such as `sys/netinet` and choose
+**Browse suite** to list cases. Search the list and use **Run** or **Debug**
+on a case to run it with the current options. A selection is limited to the
+scope configured in the profile.
+
+**Case results** shows counts and lets you filter by result and case name.
+Open **View job output** to follow the run live and see diagnostics and
+text or JUnit reports. The Agent records bounded output after completion.
+For large suites, use a smaller subtree to get a complete case list and counts.
 
 **Save host defaults** stores the form's Kyua options on the selected Agent.
 These include parallelism, architecture, the unprivileged test user, and
