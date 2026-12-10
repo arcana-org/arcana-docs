@@ -60,6 +60,7 @@
 - [Mail: OpenSMTPD](sections/mail.md)
 - [FEC relay: UDPspeeder](sections/relay.md)
 - [Builder](sections/builder.md)
+- [Kyua](sections/kyua.md)
 - [Troubleshoot](sections/troubleshoot.md)
 - [Settings](sections/settings.md)
 - [The Android app](sections/android.md)

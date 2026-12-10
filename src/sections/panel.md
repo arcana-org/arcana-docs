@@ -94,6 +94,12 @@ host's **Summary** shows all its jails.
 Use **Devices** to manage Unix-socket Agents, including the Console's own
 Agent. **Update N agents** on the Dashboard updates network hosts only.
 
+**Configure widgets** lets you choose the summary, host cards and topology,
+and add **Link quality** or **BGP and OSPF neighbors**. The browser remembers
+your selection. Link quality lists the latest delay, jitter and loss samples
+from configured probes. Routing totals count the neighbors each BIRD host
+reports, so a session counted by both endpoints contributes twice.
+
 ## The top bar
 
 The status lights show whether the network and Console answer, and whether

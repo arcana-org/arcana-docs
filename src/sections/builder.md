@@ -1,13 +1,14 @@
 # Builder
 
-**Builder**, in the side bar: poudriere(8), the ports' package builder,
+**Developer → Poudriere Builder** opens poudriere(8), the ports' package builder,
 on the host chosen at the top. It builds ports into packages in clean
 jails of its own, into a repository that pkg(8) installs from. It is a
 plugin: Arcana installs nothing by itself, and where poudriere is not
 installed the page offers a button that installs `poudriere` (or
 `poudriere-devel`, the newer one) with `pkg install`, a job of its own.
 
-Three tabs: **Jails**, **Ports** and **Bulk**. What poudriere has is
+Its tabs are **Jails**, **Ports**, **Bulk**, **Configuration** and
+**Repositories**. What poudriere has is
 read where it keeps it, so a builder set up by hand shows as it is: the
 jails of `poudriere.d/jails`, the trees of `poudriere.d/ports`, the
 `make.conf` files beside them, the repositories under the data
@@ -70,11 +71,21 @@ for: packages built on 15.0-RELEASE run on any 15.x.
 - **Delete**: `poudriere jail -d -y` once its name is typed; its
   packages stay.
 
-**poudriere.conf**, at the top: what it sets, and a form for the
-variables a first set-up needs (ZPOOL, BASEFS, DISTFILES_CACHE,
-PARALLEL_JOBS, USE_TMPFS, CCACHE_DIR, ALLOW_MAKE_JOBS), set with
-`sysrc -f`; a field emptied unsets it. Until ZPOOL (or NO_ZFS) is set,
-poudriere makes no jail, and the page says so.
+## Configuration
+
+The **Configuration** tab edits the supported `poudriere.conf` assignments
+for the selected host or jail. Set `ZPOOL` or `NO_ZFS` before creating a
+build jail. The Agent saves changed fields with `sysrc -f`. Clear a field
+to unset it.
+
+## Repositories
+
+The **Repositories** tab lists generated package repositories. Each belongs
+to a build jail, a ports tree and an optional set. **Edit packages** keeps
+the selected port origins and their dependencies. **Clear** removes all the
+packages from the selected repository. A future bulk build can populate it
+again. Preview uses Poudriere's dry run and the job output lists what it would
+remove. Type the repository name before applying either change.
 
 ## Ports
 
