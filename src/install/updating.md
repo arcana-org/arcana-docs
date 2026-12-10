@@ -17,7 +17,7 @@ The console runs unprivileged and does not replace itself:
 - **in a container**, `podman auto-update` pulls the newer image;
 - **from its repository**: with `agent_source` set in **Settings**,
   **Settings**, **Update** has **Update console**. The agent on the
-  console's own host builds all of Arcana as `nobody`, installs it as
+  console's own host builds all of Arcana as `_arcanabuild`, installs it as
   root, and restarts the console and then itself. The page reconnects
   by itself, still signed in.
 
@@ -27,8 +27,8 @@ next time they come into view.
 ## The agents
 
 The console marks every host whose agent is not the build it has, on
-**Devices**: **Update** in its row, or **Update N agents** at the top
-(also on the fleet's page and in **Settings**, **Update**), sends it. Builds are told apart by their SHA-256, so a rebuild
+**Devices**. **Update binary** in its row or **Update N agents** at the top
+sends it. The Dashboard's bulk update covers network hosts only. Builds are told apart by their SHA-256, so a rebuild
 of the same version counts as another. Each host
 
 1. checks the program against the SHA-256 sent with it,
@@ -37,9 +37,10 @@ of the same version counts as another. Each host
 3. puts it in place of the old one, kept as `arcana-agent.old`, and
    restarts its service.
 
-A host can also **Build** (its row on **Devices**) from the repository
-named in **Settings**, and the console then sends that build to the
-others.
+Use **Devices → Reinstall Agent** to build from the configured repository.
+**Build only** saves a binary that the Console can send to hosts.
+**Install and restart** installs the Agent and its support files on the
+selected host and restarts the Agent service.
 Hosts that differ from the console's machine (another architecture or
 FreeBSD version) are updated with `pkg upgrade arcana` instead, which
 their Packages tab can do.

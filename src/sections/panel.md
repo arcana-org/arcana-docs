@@ -7,11 +7,11 @@ makes. This chapter is about what stays the same wherever you are.
 
 ## The side bar
 
-The side bar holds the fleet's own pages (**All hosts**, **Devices**,
+The side bar holds the fleet's own pages (**Dashboard**, **Devices**,
 **Network**, **Utilization**, **Workflows**, **SD-WAN**) and
 **Settings** at its foot. **Enrol a host** and **Add a server** are the
-two icons at its top. The hosts themselves are on **Devices** and **All
-hosts**, and a host's jails on its **Jails** tab.
+two icons at its top. **Devices** lists managed hosts, and **Dashboard**
+shows those reached over the network. A host's jails are on its **Jails** tab.
 
 The side bar, the activity bar, the list of tasks in it and the service
 drawer are resized by dragging their edge; the browser keeps the sizes,
@@ -24,7 +24,7 @@ bookmark, a reload or the browser's back and forward land there:
 
 | Address | Shows |
 |---|---|
-| `#/` | the fleet |
+| `#/` | Dashboard |
 | `#/hosts/<id>` | a host's summary |
 | `#/hosts/<id>/<tab>` | its tab: `jails`, `services`, `network`, `firewall`, `packages`, `storage`, `kernel`, `sysctl`, `processes`, `log`, `jobs` |
 | `#/hosts/<id>/jails/<name>` | a jail |
@@ -32,8 +32,8 @@ bookmark, a reload or the browser's back and forward land there:
 | `#/settings/<tab>` | a tab of Settings |
 
 `<id>` is the host's id, its key in `arcana-console:hosts`. Opened at one before signing
-in, the console goes there after. A host that is no longer there gives
-the fleet. Each change is a new entry in the browser's history.
+in, the console goes there after. A link to a removed host opens the
+Dashboard. Each change is a new entry in the browser's history.
 
 ## The console's own host
 
@@ -73,24 +73,31 @@ A value without one given or a default refuses the whole.
 The agents are updated here. A host whose agent is not the build the
 console sends has its version marked and an **Update** beside it;
 **Update N agents**, at the top, sends it to every such host at once.
-**Build** has a host build `arcana-agent` from the repository named in
-**Settings**, without installing it; the console keeps the program and
-offers it to the others.
+**Reinstall Agent** uses the repository configured in **Settings → Update**.
+Choose **Build only** to save the executable for the Console to distribute,
+or **Install and restart** to install the Agent and its support files on
+that host and restart its service.
 
 ![Devices, one agent behind](../img/devices-update.png)
 
-## All hosts
+<a id="all-hosts"></a>
 
-The fleet at a glance: every host as a card with its CPU, memory and
-ZFS use and how many of its jails run, and the fleet as a graph from
-the console through the hosts to their jails, of what runs (a host's
-own Summary has all its jails). Nodes are links; a jail picked in a
-graph opens in a box over the page.
+## Dashboard
+
+The Dashboard summarizes host reachability, available Agent updates and
+running jails. Each network host has a card with its FreeBSD release,
+Agent version, last response, and CPU, memory and ZFS use when sampled.
+Filter the cards and topology by host name or address. Select a host or
+jail in the topology to open it. The topology shows running jails, and a
+host's **Summary** shows all its jails.
+
+Use **Devices** to manage Unix-socket Agents, including the Console's own
+Agent. **Update N agents** on the Dashboard updates network hosts only.
 
 ## The top bar
 
-Three lights say whether the network, the console and the host picked
-answer. The console's light opens the console's own **API**, as
+The status lights show whether the network and Console answer, and whether
+a selected host answers on host views. The console's light opens the console's own **API**, as
 `docs/openapi.yaml` documents it: the deprecated `/api`, every route
 with what it is for, by group and searched. The console's API is
 RESTCONF now ([The API: RESTCONF](../automation/restconf.md)), its
