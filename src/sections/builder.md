@@ -83,8 +83,8 @@ to unset it.
 The **Repositories** tab lists generated package repositories. Each belongs
 to a build jail, a ports tree and an optional set. **Edit packages** keeps
 the selected port origins and their dependencies. **Clear** removes all the
-packages from the selected repository. A future bulk build can populate it
-again. Preview uses Poudriere's dry run and the job output lists what it would
+packages and the published catalog from the selected repository. Its output
+directory can remain, and a future bulk build can populate it again. Preview uses Poudriere's dry run and the job output lists what it would
 remove. Type the repository name before applying either change.
 
 ## Ports

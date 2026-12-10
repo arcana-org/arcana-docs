@@ -110,28 +110,50 @@ notify <chat> <text>`.
 
 ## AAA
 
-Who and what may use the console, in sub-tabs: **Users**, **Roles**,
-**Groups**, **Sign-in keys**, **Directory (LDAP)** and **API tokens**.
+Manage **Organizations**, **Users**, **Roles**, **Groups**,
+**Sign-in keys**, **Directory (LDAP)**, and **API tokens** under
+**Settings → Access**. The built-in `admin` account is a Console owner
+with access to the platform and all organizations.
+
+### Organizations
+
+Select **Create organization**, enter the organization name and the
+initial administrator's username, and send them the one-time invitation
+shown by the Console. The administrator can register a passkey or
+security key and administer every device assigned to their organization.
+Console owners manage organizations, membership, and shared Console
+settings.
+
+Use **Assign device** to move a network device into an organization or
+back to **Platform**. The **Devices** table shows each device's
+organization and can filter by organization name. Console-local socket
+Agents belong to the platform. A Console owner can publish shared Agent
+binaries with **Build only** from a platform device. An organization
+administrator can use **Install and restart** on their devices.
+
+The Console lists existing tenant fleets alongside registered
+organizations. The stable RESTCONF API lists organizations under
+`GET /restconf/data/arcana-console:users`. An owner calls
+`POST /restconf/data/arcana-console:users/create-organization` with
+`{"arcana-console:input":{"name":"example","admin":"example-admin"}}`.
+The reply contains the invitation token and expiration. Update an
+existing device with `PUT /restconf/data/arcana-console:hosts/host=<id>/tenant`
+and `{"arcana-console:tenant":"example"}`. Delete that leaf to return
+the device to the platform.
 
 ### Users
 
-Who signs in. A user has **roles**, and is in **groups** (below), one
-of either at least, and may what any of them allows; and may belong to a **tenant**, a fleet of its own: it then
-sees the hosts of that tenant alone, the tenant being a name on each
-host (its `tenant` in `arcana-console:hosts`), so several customers'
-fleets are kept apart under one console, each with its own people.
-The keys from before there were users belong to the built-in `admin`,
-with the owner role. **Add a user** names one with its roles and
-tenant; **Invite** makes a one-time link, good for a day, with which
-the person registers their first security key or passkey and is signed
-in; the owner may also register a key for a user from Sign-in keys.
-Taking a user away takes their keys, invitations and sessions too. The
-last owner stays one. A directory's user (below) with a user of the
-same name here has that user's roles; one without is limited as an API
-token's session is, on every host. `/restconf/data/arcana-console:users`
-(GET, POST, PUT, PATCH, DELETE of `user=<name>`) and its
-`user=<name>/invite` action do the same; the status reply says who is signed in and their console role,
-and the host list each host's role.
+Select **Add a user**, choose their organization, and assign roles or
+groups. The organization limits which devices their roles apply to.
+An additional Console owner can use the **Platform** scope.
+Select **Invite** to generate a link that expires after one day, or
+register a key for the user under **Sign-in keys**. Removing a user
+also removes their keys, invitations, and sessions. The Console
+requires at least one owner.
+
+The RESTCONF `arcana-console:users` container exposes account and
+organization information to owners. Update a user at `user=<name>`
+and generate an invitation with the `user=<name>/invite` action.
 
 ### Roles
 
