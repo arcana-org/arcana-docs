@@ -97,8 +97,22 @@ Agent. **Update N agents** on the Dashboard updates network hosts only.
 **Configure widgets** lets you choose the summary, host cards and topology,
 and add **Link quality** or **BGP and OSPF neighbors**. The browser remembers
 your selection. Link quality lists the latest delay, jitter and loss samples
-from configured probes. Routing totals count the neighbors each BIRD host
-reports, so a session counted by both endpoints contributes twice.
+from configured probes.
+
+**Routing neighbors** shows established BGP sessions over configured
+peer sessions, including down peers. On fleets with dynamic BGP listeners,
+the total counts loaded single-peer sessions, including instantiated
+dynamic peers. A listener range has no fixed peer count.
+
+Use **Set OSPF target** to enter the expected neighbor count for the fleet.
+OSPF normally discovers its neighbors through Hellos. The widget compares
+neighbors in Full or 2-Way state with the target you entered and shows
+the total seen. Leave the target blank to clear it. The browser remembers
+it for your account and organization.
+
+The widget shows how many network hosts reported BIRD data. Counts are
+per host, so include both ends in your OSPF target if both hosts report
+the same adjacency.
 
 ## The top bar
 
