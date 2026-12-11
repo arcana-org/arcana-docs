@@ -26,6 +26,9 @@ make step. Its preview shows the last lines of standard error and
 standard output. **Raw output** also includes the beginning of a long
 build log, where dependency checks run.
 
+Console 0.495.45 fixes an Emscripten build error in the Kyua case browser.
+A source update from the current branch includes that fix.
+
 The page and the installed app take a newer version by themselves the
 next time they come into view.
 
