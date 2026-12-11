@@ -21,6 +21,11 @@ The console runs unprivileged and does not replace itself:
   root, and restarts the console and then itself. The page reconnects
   by itself, still signed in.
 
+If a source update fails, open it in **Activity** and select the failed
+make step. Its preview shows the last lines of standard error and
+standard output. **Raw output** also includes the beginning of a long
+build log, where dependency checks run.
+
 The page and the installed app take a newer version by themselves the
 next time they come into view.
 
